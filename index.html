@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1-3-7 Revision Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 1-3-7 Revision Tracker</h1>
+            <p>Master your learning with the proven 1-3-7 revision method</p>
+        </header>
+
+        <!-- Add New Topic Section -->
+        <section class="card">
+            <h2>📝 Add Today's Topics</h2>
+            <div class="add-topic-form">
+                <input type="text" id="topicInput" placeholder="Enter topic you studied today..." maxlength="100">
+                <button id="addTopicBtn" class="btn btn-primary">Add Topic</button>
+            </div>
+            <p class="help-text">When you add a topic, we'll automatically schedule revisions for Day +3 and Day +7!</p>
+        </section>
+
+        <!-- Today's Reminders Section -->
+        <section class="card">
+            <h2>🔔 Today's Reminders</h2>
+            <div id="todayReminders" class="reminders-container">
+                <p class="no-data">No revisions scheduled for today! 🎉</p>
+            </div>
+        </section>
+
+        <!-- Navigation Tabs -->
+        <section class="card">
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="all">All Revisions</button>
+                <button class="tab-btn" data-tab="pending">Pending</button>
+                <button class="tab-btn" data-tab="done">Completed</button>
+            </div>
+
+            <!-- All Revisions Table -->
+            <div class="tab-content active" id="all">
+                <div class="table-container">
+                    <table id="allRevisionsTable">
+                        <thead>
+                            <tr>
+                                <th>Topic</th>
+                                <th>Studied Date</th>
+                                <th>Revise Date</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        </tbody>
+                    </table>
+                    <p id="noDataAll" class="no-data" style="display: none;">No revisions scheduled yet.</p>
+                </div>
+            </div>
+
+            <div class="tab-content" id="pending">
+                <div class="table-container">
+                    <table id="pendingRevisionsTable">
+                        <thead>
+                            <tr>
+                                <th>Topic</th>
+                                <th>Studied Date</th>
+                                <th>Revise Date</th>
+                                <th>Days Left</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        </tbody>
+                    </table>
+                    <p id="noDataPending" class="no-data" style="display: none;">No pending revisions! 🎉</p>
+                </div>
+            </div>
+
+            <div class="tab-content" id="done">
+                <div class="table-container">
+                    <table id="doneRevisionsTable">
+                        <thead>
+                            <tr>
+                                <th>Topic</th>
+                                <th>Studied Date</th>
+                                <th>Revised Date</th>
+                                <th>Completed</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        </tbody>
+                    </table>
+                    <p id="noDataDone" class="no-data" style="display: none;">No completed revisions yet.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="card stats-card">
+            <h2>📊 Your Progress</h2>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <span class="stat-number" id="totalTopics">0</span>
+                    <span class="stat-label">Topics Added</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" id="completedRevisions">0</span>
+                    <span class="stat-label">Revisions Done</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" id="pendingRevisions">0</span>
+                    <span class="stat-label">Pending</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" id="streakDays">0</span>
+                    <span class="stat-label">Study Streak</span>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
